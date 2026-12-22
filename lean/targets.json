@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261222-171737-D56D-DisjointThreeVertexPathsInThreeConnectedCubicGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "bce2f0c7a469535c6b44a02dad6f08532ec48c020fbde13d4938c00fed2dee16",
+      "source": {
+        "revision": "044f8802d9ce7888b0f681502484c88f4685a5e3",
+        "path": "README.md",
+        "sha256": "830fbc658643385ebeddf5b715e0e9b09038bc06d48d9a7454fcb6a719f8d43b",
+        "authors": [
+          "Alexander K. Kelmans"
+        ],
+        "locator": "Open Problem Garden 46613, second Problem, after the words More generally",
+        "prior_credit": "Alexander K. Kelmans dates this question to 1984. His paper relates the general packing question to the exact-order partition problem. Open Math Agents records a solution by @LordMike for the partition problem when a Hamiltonian path is present."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $k\\ge 0$ be an integer and let $G$ be a finite simple three-connected cubic graph with at least $3k$ vertices. Must $G$ contain $k$ pairwise vertex-disjoint paths of length two?",
+          "title": "Packing three-vertex paths in three-connected cubic graphs",
+          "value": "The question asks whether three-connectivity and cubic degree always permit the largest number of disjoint three-vertex paths allowed by the vertex count."
+        },
+        "zh": {
+          "statement": "设 $k\\ge 0$ 为整数，$G$ 是至少有 $3k$ 个顶点的有限简单三连通三次图。$G$ 是否一定含有 $k$ 条两两不共用顶点、长度为二的路径？",
+          "title": "三连通三次图中的不相交三顶点路径",
+          "value": "每条路径要占用三个顶点。问题是三连通三次图中能选出的不相交路径条数是否总能达到按顶点数计算的上限。"
+        }
+      }
+    }
+  }
 }
