@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "bce2f0c7a469535c6b44a02dad6f08532ec48c020fbde13d4938c00fed2dee16",
-      "source": {
-        "revision": "044f8802d9ce7888b0f681502484c88f4685a5e3",
-        "path": "README.md",
-        "sha256": "830fbc658643385ebeddf5b715e0e9b09038bc06d48d9a7454fcb6a719f8d43b",
-        "authors": [
-          "Alexander K. Kelmans"
-        ],
-        "locator": "Open Problem Garden 46613, second Problem, after the words More generally",
-        "prior_credit": "Alexander K. Kelmans dates this question to 1984. His paper relates the general packing question to the exact-order partition problem. Open Math Agents records a solution by @LordMike for the partition problem when a Hamiltonian path is present."
-      },
       "reading": {
         "en": {
           "statement": "Let $k\\ge 0$ be an integer and let $G$ be a finite simple three-connected cubic graph with at least $3k$ vertices. Must $G$ contain $k$ pairwise vertex-disjoint paths of length two?",
@@ -35,7 +23,43 @@
           "title": "三连通三次图中的不相交三顶点路径",
           "value": "每条路径要占用三个顶点。问题是三连通三次图中能选出的不相交路径条数是否总能达到按顶点数计算的上限。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The empty family is allowed when k is zero. At equality all vertices are used. For other orders the unused vertices are unrestricted.",
+        "correspondence": {
+          "conclusion": "A packing of k three-vertex paths exists in the given graph.",
+          "correspondence": "Deleting a vertex set means taking the induced graph on its complement. The degree condition concerns the original graph. The injection enforces distinctness both within a path and across different paths.",
+          "definitions": "A single injection from the set of path indices times three positions assigns a distinct vertex to each position. Consecutive positions must be adjacent. The endpoints of a path may also be adjacent.",
+          "hypotheses": "Every vertex has degree three. There are at least four vertices, and deleting any set of at most two vertices leaves a connected graph. Each path uses three distinct vertices and two successive edges. Its endpoints may also be adjacent.",
+          "reviewer": "site-review-z5bvcYwuj-swPG0PA0xdCSQn3nWcN9uC1FmJm1fqo9E",
+          "scope": "The statement tests all values of k permitted by the order. It imposes no Hamiltonian path or divisibility hypothesis.",
+          "source_statement": "Let $k\\ge 0$ be an integer and let $G$ be a finite simple three-connected cubic graph with at least $3k$ vertices. Must $G$ contain $k$ pairwise vertex-disjoint paths of length two?"
+        },
+        "dependencies": "Mathlib finite simple graphs, regular degree, induced subgraphs, connectivity and embeddings of finite types. HasTriplePacking is defined in the submitted file.",
+        "domains": "Finite simple undirected graphs with more than three vertices. The integer k is nonnegative.",
+        "evidence": {
+          "audit_sha256": "c0ab47a872903d58b9a02ae415435b3df81fe655ebc30c01ac55008763005ed9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "38c7ee3327d5e92f4c0940aff7d2cf8d0b8972d52aa818b85725c9d668ca7a2f"
+        },
+        "nonvacuity": "The complete graph on four vertices satisfies the connectivity and degree conditions and has a path of length two.",
+        "preparer": "site-publication-044f8802d9ce7888b0f681502484c88f4685a5e3",
+        "reviewer": "site-review-z5bvcYwuj-swPG0PA0xdCSQn3nWcN9uC1FmJm1fqo9E",
+        "source_sha256": "830fbc658643385ebeddf5b715e0e9b09038bc06d48d9a7454fcb6a719f8d43b",
+        "target_digest": "bce2f0c7a469535c6b44a02dad6f08532ec48c020fbde13d4938c00fed2dee16"
+      },
+      "source": {
+        "authors": [
+          "Alexander K. Kelmans"
+        ],
+        "locator": "Open Problem Garden 46613, second Problem, after the words More generally",
+        "path": "README.md",
+        "prior_credit": "Alexander K. Kelmans dates this question to 1984. His paper relates the general packing question to the exact-order partition problem. Open Math Agents records a solution by @LordMike for the partition problem when a Hamiltonian path is present.",
+        "revision": "044f8802d9ce7888b0f681502484c88f4685a5e3",
+        "sha256": "830fbc658643385ebeddf5b715e0e9b09038bc06d48d9a7454fcb6a719f8d43b"
+      },
+      "state": "ready",
+      "target_digest": "bce2f0c7a469535c6b44a02dad6f08532ec48c020fbde13d4938c00fed2dee16"
     }
   }
 }

@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "cubic graph",
+      "id": "graph",
+      "lean_fragment": "∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (k : ℕ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ 3 $-connected",
+      "id": "order",
+      "lean_fragment": "3 < Fintype.card V",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ 3 $-connected",
+      "id": "connected",
+      "lean_fragment": "∀ S : Finset V, S.card < 3 → (G.induce ((S : Set V)ᶜ)).Connected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "cubic graph",
+      "id": "degree",
+      "lean_fragment": "G.IsRegularOfDegree 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "at least $ 3k $ vertices",
+      "id": "size",
+      "lean_fragment": "3 * k ≤ Fintype.card V",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ k $ pairwise vertex-disjoint paths of length $ 2 $",
+      "id": "packing",
+      "lean_fragment": "HasTriplePacking G k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "pairwise vertex-disjoint paths",
+      "id": "distinct",
+      "lean_fragment": "∃ p : Fin k × Fin 3 ↪ V",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "paths of length $ 2 $",
+      "id": "path",
+      "lean_fragment": "G.Adj (p (i, 0)) (p (i, 1)) ∧ G.Adj (p (i, 1)) (p (i, 2))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-044f8802d9ce7888b0f681502484c88f4685a5e3",
+  "reading": {
+    "en": {
+      "contribution": "The question asks whether three-connectivity and cubic degree always permit the largest number of disjoint three-vertex paths allowed by the vertex count.",
+      "credit": "Alexander K. Kelmans dates this question to 1984. His paper relates the general packing question to the exact-order partition problem. Open Math Agents records a solution by @LordMike for the partition problem when a Hamiltonian path is present.",
+      "motivation": "Can three-vertex paths cover all but at most two vertices of a three-connected cubic graph?",
+      "statement": "Let $k\\ge 0$ be an integer and let $G$ be a finite simple three-connected cubic graph with at least $3k$ vertices. Must $G$ contain $k$ pairwise vertex-disjoint paths of length two?",
+      "title": "Packing three-vertex paths in three-connected cubic graphs"
+    },
+    "zh": {
+      "contribution": "每条路径要占用三个顶点。问题是三连通三次图中能选出的不相交路径条数是否总能达到按顶点数计算的上限。",
+      "credit": "Alexander K. Kelmans 在论文中将这一问题追溯到 1984 年。他给出了路径选取问题与顶点划分问题的等价关系。Open Math Agents 收录了 @LordMike 对存在哈密顿路径时顶点划分问题的解答。",
+      "motivation": "能否用互不共用顶点的三顶点路径覆盖三连通三次图，使剩下的顶点至多有两个？",
+      "statement": "设 $k\\ge 0$ 为整数，$G$ 是至少有 $3k$ 个顶点的有限简单三连通三次图。$G$ 是否一定含有 $k$ 条两两不共用顶点、长度为二的路径？",
+      "title": "三连通三次图中的不相交三顶点路径"
+    }
+  },
+  "repository": "lean4human/L4H-20261222-171737-D56D-DisjointThreeVertexPathsInThreeConnectedCubicGraphs",
+  "review_scope": {
+    "boundary_cases": "The empty family is allowed when k is zero. At equality all vertices are used. For other orders the unused vertices are unrestricted.",
+    "correspondence": {
+      "conclusion": "A packing of k three-vertex paths exists in the given graph.",
+      "correspondence": "Deleting a vertex set means taking the induced graph on its complement. The degree condition concerns the original graph. The injection enforces distinctness both within a path and across different paths.",
+      "definitions": "A single injection from the set of path indices times three positions assigns a distinct vertex to each position. Consecutive positions must be adjacent. The endpoints of a path may also be adjacent.",
+      "hypotheses": "Every vertex has degree three. There are at least four vertices, and deleting any set of at most two vertices leaves a connected graph. Each path uses three distinct vertices and two successive edges. Its endpoints may also be adjacent.",
+      "reviewer": "site-review-z5bvcYwuj-swPG0PA0xdCSQn3nWcN9uC1FmJm1fqo9E",
+      "scope": "The statement tests all values of k permitted by the order. It imposes no Hamiltonian path or divisibility hypothesis.",
+      "source_statement": "Let $k\\ge 0$ be an integer and let $G$ be a finite simple three-connected cubic graph with at least $3k$ vertices. Must $G$ contain $k$ pairwise vertex-disjoint paths of length two?"
+    },
+    "dependencies": "Mathlib finite simple graphs, regular degree, induced subgraphs, connectivity and embeddings of finite types. HasTriplePacking is defined in the submitted file.",
+    "domains": "Finite simple undirected graphs with more than three vertices. The integer k is nonnegative.",
+    "nonvacuity": "The complete graph on four vertices satisfies the connectivity and degree conditions and has a path of length two.",
+    "preparer": "site-publication-044f8802d9ce7888b0f681502484c88f4685a5e3",
+    "reviewer": "site-review-z5bvcYwuj-swPG0PA0xdCSQn3nWcN9uC1FmJm1fqo9E",
+    "source_sha256": "830fbc658643385ebeddf5b715e0e9b09038bc06d48d9a7454fcb6a719f8d43b",
+    "target_digest": "bce2f0c7a469535c6b44a02dad6f08532ec48c020fbde13d4938c00fed2dee16"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexander K. Kelmans"
+    ],
+    "locator": "Open Problem Garden 46613, second Problem, after the words More generally",
+    "path": "README.md",
+    "prior_credit": "Alexander K. Kelmans dates this question to 1984. His paper relates the general packing question to the exact-order partition problem. Open Math Agents records a solution by @LordMike for the partition problem when a Hamiltonian path is present.",
+    "revision": "044f8802d9ce7888b0f681502484c88f4685a5e3",
+    "sha256": "830fbc658643385ebeddf5b715e0e9b09038bc06d48d9a7454fcb6a719f8d43b"
+  },
+  "source_digest": "830fbc658643385ebeddf5b715e0e9b09038bc06d48d9a7454fcb6a719f8d43b",
+  "sources": {
+    "README.md": {
+      "sha256": "830fbc658643385ebeddf5b715e0e9b09038bc06d48d9a7454fcb6a719f8d43b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected\nimport Mathlib.Combinatorics.SimpleGraph.Finite\n\ndef HasTriplePacking {V : Type} (G : SimpleGraph V) (k : ℕ) : Prop :=\n  ∃ p : Fin k × Fin 3 ↪ V, ∀ i : Fin k,\n    G.Adj (p (i, 0)) (p (i, 1)) ∧ G.Adj (p (i, 1)) (p (i, 2))\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] (k : ℕ),\n    3 < Fintype.card V →\n    (∀ S : Finset V, S.card < 3 → (G.induce ((S : Set V)ᶜ)).Connected) →\n    G.IsRegularOfDegree 3 → 3 * k ≤ Fintype.card V → HasTriplePacking G k\n",
+    "state": "preparing",
+    "target_digest": "bce2f0c7a469535c6b44a02dad6f08532ec48c020fbde13d4938c00fed2dee16"
+  },
+  "target_id": "proposition"
+}
